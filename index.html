@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality Intelligence Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Chart.js for Predictive Analytics Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Leaflet JS (Make sure it is added AFTER the CSS) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <!-- Dashboard content will go here -->
+     <body>
+    <!-- Navbar / Header -->
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="fa-solid fa-wind"></i> Urban Air Quality Intelligence
+            </span>
+            
+            <!-- Language Selector for Citizen Advisories -->
+            <select class="form-select form-select-sm w-auto" id="languageSelector">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="kn">Kannada</option>
+                <option value="ta">Tamil</option>
+            </select>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="container">
+        
+        <!-- Health Advisory Alert Box -->
+        <div class="alert alert-danger" role="alert" id="healthAdvisoryBox">
+            <i class="fa-solid fa-triangle-exclamation"></i> 
+            <strong>Health Risk Alert:</strong> Air quality is Poor. Sensitive groups should limit outdoor exertion.
+        </div>
+
+        <div class="row">
+            <!-- Geospatial Map Container -->
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <i class="fa-solid fa-map-location-dot"></i> Live AQI Map
+                    </div>
+                    <div class="card-body p-0">
+                        <!-- Leaflet.js map will render inside this div -->
+                        <div id="pollution-map" style="height: 500px; width: 100%; background-color: #e9ecef;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Metrics & Analytics Sidebar -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm mb-3">
+                    <div class="card-header">
+                        <i class="fa-solid fa-chart-line"></i> Current Metrics
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title text-danger" id="currentAqi">AQI: 218 (Poor)</h5>
+                        <p class="card-text text-muted" id="dominantPollutant">Primary Pollutant: PM2.5</p>
+                        <div class="card shadow-sm mt-3">
+                    <div class="card-header bg-warning text-dark">
+                        <i class="fa-solid fa-clock-rotate-left"></i> 24-Hour AI Forecast
+                    </div>
+                    <div class="card-body p-2">
+                        <canvas id="forecastChart" height="200"></canvas>
+                    </div>
+                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle (Required for dropdowns/alerts if needed) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Link your custom JS script at the end -->
+    <!-- <script src="script.js"></script> -->
+</body>
+</body>
+<!-- Link custom JS script -->
+    <script src="script.js"></script>
+</body>
+</html>
